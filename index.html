@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J.A.R.V.I.S.</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#020914;color:#dffaff;
+ font-family:Arial,sans-serif;
+ background-image:radial-gradient(ellipse at center,#06304b,#020914 75%);
+}
+header{
+ padding:20px;display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #087da8;
+ flex-wrap:wrap;gap:15px;
+}
+h1{color:#22dfff;margin:0;letter-spacing:4px}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{color:#a9eaff;text-decoration:none;font-size:13px}
+nav a:hover{color:#00eaff}
+main{
+ display:grid;grid-template-columns:1fr 1.2fr 1fr;
+ gap:15px;padding:18px;
+}
+.panel{
+ border:1px solid #00bfff;border-radius:12px;
+ padding:15px;margin-bottom:15px;
+ background:#061a2bcc;
+ box-shadow:0 0 12px #007da955;
+}
+h3{color:#20dfff;margin-top:0}
+.stat{display:inline-block;margin:8px;color:#00eaff}
+.orb{
+ width:210px;height:210px;border-radius:50%;
+ border:5px solid #00cfff;
+ box-shadow:0 0 25px #00cfff,inset 0 0 30px #007fff;
+ display:flex;align-items:center;justify-content:center;
+ margin:45px auto 20px;
+ color:#fff;font-size:25px;font-weight:bold;
+ text-shadow:0 0 15px #00dfff;
+ animation:pulse 3s infinite;
+}
+@keyframes pulse{
+ 50%{box-shadow:0 0 55px #00cfff,inset 0 0 45px #007fff}
+}
+button{
+ background:#062b43;color:#36eaff;
+ border:1px solid #00cfff;border-radius:9px;
+ padding:13px;margin:5px;cursor:pointer;
+}
+button:hover{background:#075477}
+.center{text-align:center}
+.voice{font-size:45px;margin:20px}
+footer{text-align:center;padding:20px;color:#00eaff}
+@media(max-width:800px){
+ main{grid-template-columns:1fr}
+ .orb{margin:25px auto}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <h1>J.A.R.V.I.S.</h1>
+ <nav>
+  <a href="#home">HOME</a>
+  <a href="#systems">SYSTEMS</a>
+  <a href="#assistant">ASSISTANT</a>
+  <a href="#smart">SMART HOME</a>
+  <a href="#settings">SETTINGS</a>
+ </nav>
+ <strong style="color:#00ff88">● ONLINE</strong>
+</header>
+
+<main id="home">
+
+<section>
+ <div class="panel" id="systems">
+  <h3>SYSTEM STATUS</h3>
+  <div class="stat">CPU<br>17%</div>
+  <div class="stat">RAM<br>42%</div>
+  <div class="stat">DISK<br>68%</div>
+  <div class="stat">NET<br>12 ms</div>
+ </div>
+ <div class="panel">
+  <h3>LIVE WEATHER</h3>
+  <p>☀️ Partly cloudy</p>
+  <p>Weather connection coming soon.</p>
+ </div>
+ <div class="panel">
+  <h3>VOICE STATUS</h3>
+  <p>● Voice system ready for setup</p>
+ </div>
+</section>
+
+<section class="center" id="assistant">
+ <div class="orb">J.A.R.V.I.S.</div>
+ <h2>Good day!</h2>
+ <p>Your personal AI command centre.</p>
+ <div class="voice">🎙️</div>
+ <button onclick="speak()">TALK TO JARVIS</button>
+ <p id="reply">Awaiting your command...</p>
+</section>
+
+<section>
+ <div class="panel">
+  <h3>TODAY'S AGENDA</h3>
+  <p>☑ Finish project documentation</p>
+  <p>☐ Review weekly goals</p>
+  <p>☐ Plan next project</p>
+ </div>
+ <div class="panel" id="smart">
+  <h3>QUICK ACTIONS</h3>
+  <button onclick="message('Apps panel coming soon')">▦ Open Apps</button>
+  <button onclick="message('Music panel coming soon')">♫ Music</button>
+  <button onclick="message('Smart home connection coming soon')">⌂ Smart Home</button>
+  <button onclick="message('Search feature coming soon')">⌕ Search</button>
+ </div>
+ <div class="panel">
+  <h3>MEMORY</h3>
+  <p>JARVIS memory system</p>
+  <p>Not connected yet.</p>
+ </div>
+</section>
+
+</main>
+
+<footer>J.A.R.V.I.S. — JUST A RATHER VERY INTELLIGENT SYSTEM</footer>
+
+<script>
+function message(text){
+ document.getElementById("reply").textContent=text;
+}
+function speak(){
+ message("Hello! I am JARVIS. My AI brain is coming soon.");
+}
+</script>
+
+</body>
+</html>
